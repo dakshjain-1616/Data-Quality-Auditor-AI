@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="rangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:1"/>
+      <stop offset="40%" style="stop-color:#F59E0B;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#10B981;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="barBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:0.85"/>
+      <stop offset="100%" style="stop-color:#EF4444;stop-opacity:0.5"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="500" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="598" height="498" rx="15" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="300" y="38" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="700" fill="#ffffff" letter-spacing="1">Ethnicity Bias Analysis</text>
+  <text x="300" y="56" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#EF4444" font-weight="600">4 Groups Flagged — Demographic Parity Violation</text>
+
+  <!-- Bar chart area -->
+  <g transform="translate(30, 80)">
+    <!-- Column headers -->
+    <text x="0" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">GROUP</text>
+    <text x="100" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">DPR BAR</text>
+    <text x="370" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">DPR VALUE</text>
+    <text x="460" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">POPULATION</text>
+    <text x="540" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">STATUS</text>
+
+    <!-- White (Reference — full bar, within threshold) -->
+    <line x1="0" y1="12" x2="560" y2="12" stroke="#2a2a4a" stroke-width="0.5"/>
+    <text x="0" y="38" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#10B981">White</text>
+    <rect x="100" y="25" width="262" height="16" rx="4" fill="#10B981" opacity="0.4"/>
+    <text x="372" y="38" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#10B981">1.00</text>
+    <text x="472" y="38" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">53.0%</text>
+    <text x="540" y="38" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#10B981">Ref</text>
+
+    <!-- Asian (DPR=0.7485, flagged) -->
+    <line x1="0" y1="50" x2="560" y2="50" stroke="#2a2a4a" stroke-width="0.5"/>
+    <text x="0" y="76" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Asian</text>
+    <rect x="100" y="63" width="196" height="16" rx="4" fill="#EF4444" opacity="0.85"/>
+    <text x="306" y="76" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#EF4444">0.75</text>
+    <text x="472" y="76" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">19.1%</text>
+    <text x="540" y="76" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444">⚠</text>
+
+    <!-- Hispanic (DPR=0.5978, flagged) -->
+    <line x1="0" y1="88" x2="560" y2="88" stroke="#2a2a4a" stroke-width="0.5"/>
+    <text x="0" y="114" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Hispanic</text>
+    <rect x="100" y="101" width="157" height="16" rx="4" fill="#EF4444"/>
+    <text x="267" y="114" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FF6B6B">0.60</text>
+    <text x="472" y="114" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">11.7%</text>
+    <text x="540" y="114" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444">⚠</text>
+
+    <!-- Black (DPR=0.4818, flagged) -->
+    <line x1="0" y1="126" x2="560" y2="126" stroke="#2a2a4a" stroke-width="0.5"/>
+    <text x="0" y="152" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Black</text>
+    <rect x="100" y="139" width="126" height="16" rx="4" fill="#EF4444"/>
+    <text x="236" y="152" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FF6B6B">0.48</text>
+    <text x="472" y="152" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">8.8%</text>
+    <text x="540" y="152" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444">⚠</text>
+
+    <!-- Other (DPR=0.2598, flagged) -->
+    <line x1="0" y1="164" x2="560" y2="164" stroke="#2a2a4a" stroke-width="0.5"/>
+    <text x="0" y="190" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Other</text>
+    <rect x="100" y="177" width="68" height="16" rx="4" fill="#EF4444" opacity="0.7"/>
+    <text x="178" y="190" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FF6B6B">0.26</text>
+    <text x="472" y="190" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">4.5%</text>
+    <text x="540" y="190" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444">⚠</text>
+
+    <!-- Threshold indicator line -->
+    <line x1="280" y1="12" x2="280" y2="190" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="280" y="205" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="9" fill="#F59E0B">0.80 Threshold</text>
+  </g>
+
+  <!-- === DPR Range Gradient Bar === -->
+  <g transform="translate(30, 310)">
+    <text x="270" y="0" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="600" fill="#9a9aba">DPR Range Across All Ethnicity Groups</text>
+
+    <rect x="0" y="15" width="540" height="20" rx="10" fill="url(#rangeGrad)"/>
+    <rect x="0" y="15" width="540" height="20" rx="10" fill="url(#rangeGrad)"/>
+
+    <!-- Min marker (0.26) -->
+    <line x1="140" y1="10" x2="140" y2="40" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="140" y="52" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#EF4444" font-weight="700">0.26</text>
+    <text x="140" y="65" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="9" fill="#7a7a9a">MIN (Other)</text>
+
+    <!-- Max marker (1.00) -->
+    <line x1="540" y1="10" x2="540" y2="40" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="540" y="52" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#10B981" font-weight="700">1.00</text>
+    <text x="540" y="65" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="9" fill="#7a7a9a">MAX (White)</text>
+  </g>
+
+  <!-- Summary metrics bar -->
+  <g transform="translate(30, 400)">
+    <rect x="0" y="0" width="540" height="65" rx="10" fill="#0d0d1f" stroke="#2a2a4a" stroke-width="1"/>
+
+    <text x="135" y="20" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Disparate Impact Ratio</text>
+    <text x="135" y="46" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" fill="#EF4444" filter="url(#glow)">0.26</text>
+    <text x="135" y="58" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="9" fill="#F59E0B">❌ Below 0.80</text>
+
+    <line x1="270" y1="10" x2="270" y2="55" stroke="#2a2a4a" stroke-width="1"/>
+
+    <text x="405" y="20" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Flagged Groups</text>
+    <text x="405" y="46" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="800" fill="#EF4444">4 / 5</text>
+    <text x="405" y="58" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="9" fill="#7a7a9a">80% of groups flagged</text>
+  </g>
+
+  <!-- Decorative dots -->
+  <circle cx="20" cy="20" r="3" fill="#EF4444" opacity="0.25"/>
+  <circle cx="580" cy="20" r="3" fill="#10B981" opacity="0.25"/>
+  <circle cx="20" cy="480" r="3" fill="#F59E0B" opacity="0.25"/>
+  <circle cx="580" cy="480" r="3" fill="#2563EB" opacity="0.25"/>
+</svg>

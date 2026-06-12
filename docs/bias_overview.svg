@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1e3a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#161630;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="420" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="598" height="418" rx="15" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="300" y="40" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1">Bias Detection Overview</text>
+  <text x="300" y="58" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Demographic Parity Ratios across 3 sensitive columns</text>
+
+  <!-- === CARD 1: GENDER === -->
+  <g transform="translate(20, 85)">
+    <rect x="0" y="0" width="560" height="85" rx="12" fill="url(#cardBg)" stroke="#EF4444" stroke-width="1.5"/>
+
+    <!-- Left accent bar -->
+    <rect x="0" y="0" width="5" height="85" rx="3" fill="#EF4444"/>
+
+    <!-- Status icon — X mark for flagged -->
+    <g transform="translate(25, 30)">
+      <circle cx="15" cy="15" r="14" fill="#EF4444" opacity="0.15"/>
+      <line x1="9" y1="9" x2="21" y2="21" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="21" y1="9" x2="9" y2="21" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <text x="62" y="37" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Gender</text>
+    <text x="62" y="55" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#EF4444" font-weight="600">⚠ Flagged — DPR=0.54 (Female group)</text>
+
+    <!-- Metric pills -->
+    <rect x="350" y="20" width="90" height="22" rx="11" fill="#EF4444" opacity="0.15"/>
+    <text x="395" y="35" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444" font-weight="600">DI: 0.54</text>
+
+    <rect x="350" y="48" width="90" height="22" rx="11" fill="#F59E0B" opacity="0.15"/>
+    <text x="395" y="63" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#F59E0B" font-weight="600">❌ Below 0.80</text>
+
+    <!-- Status badge -->
+    <rect x="455" y="28" width="85" height="26" rx="6" fill="#EF4444"/>
+    <text x="497" y="45" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">FLAGGED</text>
+  </g>
+
+  <!-- === CARD 2: ETHNICITY === -->
+  <g transform="translate(20, 190)">
+    <rect x="0" y="0" width="560" height="85" rx="12" fill="url(#cardBg)" stroke="#EF4444" stroke-width="1.5"/>
+
+    <rect x="0" y="0" width="5" height="85" rx="3" fill="#EF4444"/>
+
+    <g transform="translate(25, 30)">
+      <circle cx="15" cy="15" r="14" fill="#EF4444" opacity="0.15"/>
+      <line x1="9" y1="9" x2="21" y2="21" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="21" y1="9" x2="9" y2="21" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <text x="62" y="37" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Ethnicity</text>
+    <text x="62" y="55" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#EF4444" font-weight="600">⚠ 4 Groups Flagged — DPR range 0.26–0.75</text>
+
+    <rect x="350" y="20" width="90" height="22" rx="11" fill="#EF4444" opacity="0.15"/>
+    <text x="395" y="35" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444" font-weight="600">DI: 0.26</text>
+
+    <rect x="350" y="48" width="90" height="22" rx="11" fill="#F59E0B" opacity="0.15"/>
+    <text x="395" y="63" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#F59E0B" font-weight="600">❌ Below 0.80</text>
+
+    <rect x="455" y="28" width="85" height="26" rx="6" fill="#EF4444"/>
+    <text x="497" y="45" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">FLAGGED</text>
+  </g>
+
+  <!-- === CARD 3: AGE === -->
+  <g transform="translate(20, 295)">
+    <rect x="0" y="0" width="560" height="85" rx="12" fill="url(#cardBg)" stroke="#10B981" stroke-width="1.5"/>
+
+    <rect x="0" y="0" width="5" height="85" rx="3" fill="#10B981"/>
+
+    <!-- Checkmark icon -->
+    <g transform="translate(25, 30)">
+      <circle cx="15" cy="15" r="14" fill="#10B981" opacity="0.15"/>
+      <polyline points="8,15 13,21 22,9" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text x="62" y="37" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Age</text>
+    <text x="62" y="55" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#10B981" font-weight="600">✓ No Bias Flagged — All groups within acceptable thresholds</text>
+
+    <rect x="350" y="20" width="90" height="22" rx="11" fill="#10B981" opacity="0.15"/>
+    <text x="395" y="35" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#10B981" font-weight="600">DPR: 1.00</text>
+
+    <rect x="350" y="48" width="120" height="22" rx="11" fill="#10B981" opacity="0.1"/>
+    <text x="410" y="63" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#10B981" font-weight="500">✓ Within range</text>
+
+    <rect x="455" y="28" width="85" height="26" rx="6" fill="#10B981"/>
+    <text x="497" y="45" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#ffffff">CLEAR</text>
+  </g>
+
+  <!-- Decorative dots -->
+  <circle cx="20" cy="20" r="3" fill="#10B981" opacity="0.25"/>
+  <circle cx="580" cy="20" r="3" fill="#EF4444" opacity="0.25"/>
+  <circle cx="20" cy="400" r="3" fill="#F59E0B" opacity="0.25"/>
+  <circle cx="580" cy="400" r="3" fill="#2563EB" opacity="0.25"/>
+</svg>

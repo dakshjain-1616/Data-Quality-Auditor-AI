@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="barBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="480" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="598" height="478" rx="15" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="300" y="38" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1">Gender &amp; Age Bias Analysis</text>
+  <text x="300" y="56" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Target: Promoted (binary outcome)</text>
+
+  <!-- === LEFT PANEL: GENDER === -->
+  <g transform="translate(20, 80)">
+    <rect x="0" y="0" width="270" height="370" rx="14" fill="#161630" stroke="#EF4444" stroke-width="1.5"/>
+
+    <!-- Section header -->
+    <rect x="0" y="0" width="270" height="45" rx="14" fill="#EF4444" opacity="0.1"/>
+    <rect x="0" y="30" width="270" height="15" fill="#EF4444" opacity="0.1"/>
+    <g transform="translate(15, 14)">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="#EF4444" stroke-width="2"/>
+      <line x1="6" y1="6" x2="14" y2="14" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+      <line x1="14" y1="6" x2="6" y2="14" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="40" y="28" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#EF4444">Gender — FLAGGED</text>
+
+    <!-- Male section (reference) -->
+    <text x="20" y="75" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#9a9aba">Male (Reference Group)</text>
+    <text x="20" y="95" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Count: 478</text>
+    <text x="140" y="95" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Promoted: 129</text>
+    <text x="20" y="112" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Positive Rate:</text>
+    <text x="120" y="112" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="#10B981">27.0%</text>
+
+    <!-- Female section (flagged) -->
+    <line x1="15" y1="130" x2="255" y2="130" stroke="#2a2a4a" stroke-width="1"/>
+    <text x="20" y="150" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#9a9aba">Female — ⚠ Flagged</text>
+    <text x="20" y="170" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Count: 505</text>
+    <text x="140" y="170" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Promoted: 73</text>
+    <text x="20" y="187" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Positive Rate:</text>
+    <text x="120" y="187" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" fill="#EF4444">14.5%</text>
+
+    <!-- Visual comparison bars -->
+    <rect x="20" y="205" width="230" height="10" rx="5" fill="#2a2a4a"/>
+    <!-- Male bar (27.0% → full width) -->
+    <rect x="20" y="205" width="230" height="10" rx="5" fill="#10B981" opacity="0.7"/>
+    <text x="250" y="213" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="10" fill="#10B981">27.0%</text>
+
+    <rect x="20" y="222" width="230" height="10" rx="5" fill="#2a2a4a"/>
+    <!-- Female bar (14.5% → ~123px relative to 27.0%) -->
+    <rect x="20" y="222" width="124" height="10" rx="5" fill="#EF4444"/>
+    <text x="150" y="230" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="10" fill="#EF4444">14.5%</text>
+
+    <!-- Key metrics section -->
+    <rect x="15" y="250" width="240" height="95" rx="8" fill="#0d0d1f"/>
+    <text x="30" y="270" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="600" fill="#9a9aba">Key Metrics</text>
+
+    <text x="30" y="292" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Demographic Parity Ratio:</text>
+    <text x="230" y="292" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#EF4444">0.54</text>
+
+    <text x="30" y="315" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Disparate Impact Ratio:</text>
+    <text x="230" y="315" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#EF4444">0.54</text>
+
+    <text x="30" y="338" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Threshold:</text>
+    <text x="230" y="338" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#F59E0B">0.80</text>
+  </g>
+
+  <!-- === RIGHT PANEL: AGE === -->
+  <g transform="translate(310, 80)">
+    <rect x="0" y="0" width="270" height="370" rx="14" fill="#161630" stroke="#10B981" stroke-width="1.5"/>
+
+    <!-- Section header -->
+    <rect x="0" y="0" width="270" height="45" rx="14" fill="#10B981" opacity="0.1"/>
+    <rect x="0" y="30" width="270" height="15" fill="#10B981" opacity="0.1"/>
+    <g transform="translate(15, 13)">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="#10B981" stroke-width="2"/>
+      <polyline points="5,10 8,14 15,6" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="40" y="28" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="700" fill="#10B981">Age — CLEAR</text>
+
+    <!-- No bias detected message -->
+    <g transform="translate(135, 100)">
+      <circle cx="0" cy="0" r="30" fill="#10B981" opacity="0.1"/>
+      <polyline points="-12,-5 -5,5 12,-10" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <text x="135" y="160" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600" fill="#10B981">No Bias Detected</text>
+    <text x="135" y="180" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">All groups within acceptable thresholds</text>
+
+    <!-- Age details -->
+    <line x1="15" y1="195" x2="255" y2="195" stroke="#2a2a4a" stroke-width="1"/>
+
+    <text x="20" y="215" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#9a9aba">Analysis Details</text>
+    <text x="20" y="238" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">Sensitive column treated as continuous</text>
+    <text x="20" y="258" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">→ Only 1 group identified (value: 42.0)</text>
+    <text x="20" y="278" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">→ Insufficient groups for DI analysis</text>
+    <text x="20" y="298" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7a7a9a">→ No demographic parity violation found</text>
+
+    <!-- Metrics card -->
+    <rect x="15" y="315" width="240" height="40" rx="8" fill="#0d0d1f"/>
+    <text x="30" y="335" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a">Demographic Parity Ratio:</text>
+    <text x="230" y="335" text-anchor="end" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="700" fill="#10B981">1.00</text>
+  </g>
+
+  <!-- Decorative dots -->
+  <circle cx="20" cy="20" r="3" fill="#10B981" opacity="0.25"/>
+  <circle cx="580" cy="20" r="3" fill="#EF4444" opacity="0.25"/>
+  <circle cx="20" cy="460" r="3" fill="#2563EB" opacity="0.25"/>
+  <circle cx="580" cy="460" r="3" fill="#F59E0B" opacity="0.25"/>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f0f23;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#1a1a2e;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#EF4444;stop-opacity:1"/>
+      <stop offset="45%" style="stop-color:#F59E0B;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#10B981;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="500" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="598" height="498" rx="15" fill="none" stroke="#2563EB" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Title -->
+  <text x="300" y="42" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1">Data Quality Score</text>
+
+  <!-- Semicircular gauge -->
+  <!-- Background arc -->
+  <path d="M 110 320 A 190 190 0 1 1 490 320" fill="none" stroke="#2a2a4a" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Progress arc for 43/100 — 77.4 degrees from 180° start -->
+  <!-- Center: 300, 320. r=190. Start: 180° (110,320). End: 180+77.4=257.4° -->
+  <!-- x=300+190*cos(257.4°)=300+190*(-0.217)=258.8 -->
+  <!-- y=320+190*sin(257.4°)=320+190*(-0.976)=134.5 -->
+  <path d="M 110 320 A 190 190 0 0 1 258.8 134.5" fill="none" stroke="url(#gaugeGrad)" stroke-width="28" stroke-linecap="round" filter="url(#glow)"/>
+
+  <!-- Center circle -->
+  <circle cx="300" cy="320" r="95" fill="#161630" stroke="#2a2a4a" stroke-width="2"/>
+
+  <!-- Score display -->
+  <text x="300" y="305" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="54" font-weight="800" fill="#F59E0B" filter="url(#glow)">43</text>
+  <text x="300" y="335" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="16" font-weight="500" fill="#7a7a9a">/ 100</text>
+  <text x="300" y="362" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="500" fill="#F59E0B">FAIR</text>
+
+  <!-- Scale labels -->
+  <text x="82" y="348" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#EF4444">Poor</text>
+  <text x="300" y="410" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#F59E0B">Fair</text>
+  <text x="518" y="348" text-anchor="middle" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="11" fill="#10B981">Good</text>
+
+  <!-- Status breakdown section -->
+  <g transform="translate(60, 420)">
+    <text x="0" y="0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600" fill="#9a9aba">Status Breakdown</text>
+
+    <!-- Stacked mini bar -->
+    <rect x="0" y="10" width="480" height="22" rx="6" fill="#2a2a4a"/>
+    <!-- Fail: 5/9 = 55.6% = 267px -->
+    <rect x="0" y="10" width="267" height="22" rx="6" fill="#EF4444"/>
+    <rect x="0" y="10" width="267" height="22" fill="#EF4444"/>
+    <!-- Warn: 4/9 = 44.4% = 213px -->
+    <rect x="267" y="10" width="213" height="22" rx="6" fill="#F59E0B"/>
+    <rect x="267" y="10" width="213" height="22" fill="#F59E0B"/>
+    <!-- Pass: 0% — none -->
+
+    <!-- Legend -->
+    <circle cx="10" cy="48" r="5" fill="#EF4444"/>
+    <text x="20" y="52" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#EF4444" font-weight="600">5 Fail</text>
+    <circle cx="100" cy="48" r="5" fill="#F59E0B"/>
+    <text x="110" y="52" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#F59E0B" font-weight="600">4 Warn</text>
+    <circle cx="200" cy="48" r="5" fill="#10B981"/>
+    <text x="210" y="52" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" fill="#7a7a9a" font-weight="600">0 Pass</text>
+  </g>
+
+  <!-- Decorative dots -->
+  <circle cx="25" cy="25" r="3" fill="#10B981" opacity="0.25"/>
+  <circle cx="575" cy="25" r="3" fill="#EF4444" opacity="0.25"/>
+  <circle cx="25" cy="475" r="3" fill="#F59E0B" opacity="0.25"/>
+  <circle cx="575" cy="475" r="3" fill="#10B981" opacity="0.25"/>
+</svg>
